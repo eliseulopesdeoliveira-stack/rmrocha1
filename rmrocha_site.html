@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RM Rocha Advogadas – Advocacia Especializada</title>
+<meta name="description" content="RM Rocha Advogadas – Escritório de advocacia especializado com atendimento humanizado e resultados sólidos. Entre em contato via WhatsApp.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:#FAF7F2;color:#1C1110}
+
+/* ─── TOKENS ─── */
+:root{
+  --wine:#5C1A35;
+  --wine-dark:#3E0F22;
+  --wine-light:#7B2B4A;
+  --gold:#C9954A;
+  --gold-light:#E8C99A;
+  --cream:#FAF7F2;
+  --cream-dark:#F0EBE0;
+  --text:#1C1110;
+  --text-muted:#7A6A62;
+  --white:#FFFFFF;
+}
+
+/* ─── NAVBAR ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--wine-dark);
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:70px;
+  border-bottom:1px solid rgba(201,149,74,0.3);
+}
+.nav-logo{
+  display:flex;flex-direction:column;
+  text-decoration:none;
+}
+.nav-logo .rm{
+  color:var(--gold);font-size:1.4rem;font-weight:700;letter-spacing:0.08em;line-height:1;
+}
+.nav-logo .sub{
+  color:rgba(255,255,255,0.55);font-family:'Trebuchet MS',sans-serif;font-size:0.58rem;
+  letter-spacing:0.22em;margin-top:3px;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{
+  color:rgba(255,255,255,0.75);font-family:'Trebuchet MS',sans-serif;
+  font-size:0.75rem;letter-spacing:0.1em;text-decoration:none;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-wpp{
+  display:flex;align-items:center;gap:0.5rem;
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);padding:0.45rem 1rem;
+  font-family:'Trebuchet MS',sans-serif;font-size:0.72rem;letter-spacing:0.1em;
+  text-decoration:none;transition:all 0.2s;
+}
+.nav-wpp:hover{background:var(--gold);color:var(--wine-dark)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gold)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:var(--wine-dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6rem 5% 4rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(201,149,74,0.04) 0px,rgba(201,149,74,0.04) 1px,transparent 1px,transparent 80px),
+    repeating-linear-gradient(0deg,rgba(201,149,74,0.04) 0px,rgba(201,149,74,0.04) 1px,transparent 1px,transparent 80px);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:0.8rem;margin-bottom:1.5rem;
+}
+.hero-line{width:36px;height:1px;background:var(--gold)}
+.hero-eyebrow span{color:var(--gold);font-family:'Trebuchet MS',sans-serif;font-size:0.65rem;letter-spacing:0.25em}
+.hero h1{
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  color:var(--white);font-weight:400;
+  line-height:1.15;max-width:700px;
+  margin-bottom:1.2rem;
+}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{
+  color:rgba(255,255,255,0.6);font-family:'Trebuchet MS',sans-serif;
+  font-size:0.92rem;line-height:1.8;max-width:500px;margin-bottom:2.5rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-gold{
+  background:var(--gold);color:var(--wine-dark);
+  padding:0.85rem 2.2rem;font-family:'Trebuchet MS',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.12em;
+  text-decoration:none;transition:all 0.2s;display:inline-block;
+}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:0.85rem 2.2rem;font-family:'Trebuchet MS',sans-serif;
+  font-size:0.75rem;letter-spacing:0.12em;
+  text-decoration:none;transition:all 0.2s;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-nums{
+  display:flex;gap:3.5rem;margin-top:4.5rem;padding-top:2.5rem;
+  border-top:1px solid rgba(201,149,74,0.2);
+  flex-wrap:wrap;justify-content:center;
+}
+.hero-num .n{color:var(--gold);font-size:2rem;font-weight:700}
+.hero-num .l{color:rgba(255,255,255,0.4);font-family:'Trebuchet MS',sans-serif;font-size:0.65rem;letter-spacing:0.15em;margin-top:3px}
+
+/* ─── SEÇÕES ─── */
+section{padding:5.5rem 5%}
+.inner{max-width:1100px;margin:0 auto}
+.eyebrow{color:var(--gold);font-family:'Trebuchet MS',sans-serif;font-size:0.65rem;letter-spacing:0.22em;margin-bottom:0.6rem}
+.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;color:var(--wine-dark);line-height:1.2;margin-bottom:0.8rem}
+.rule{width:38px;height:2px;background:var(--gold);margin-bottom:1.8rem}
+
+/* ─── SOBRE ─── */
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.sobre-img-wrap{position:relative}
+.sobre-img{
+  width:100%;aspect-ratio:3/4;
+  background:var(--cream-dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.6rem;
+}
+.sobre-img-ph{
+  width:70px;height:70px;background:var(--wine-light);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.sobre-img-ph svg{width:32px;height:32px}
+.sobre-badge{
+  position:absolute;bottom:-20px;right:-20px;
+  background:var(--wine);
+  padding:1.2rem 1.4rem;
+  text-align:center;
+}
+.sobre-badge .nb{color:var(--gold);font-size:1.8rem;font-weight:700;display:block}
+.sobre-badge .lb{color:rgba(255,255,255,0.7);font-family:'Trebuchet MS',sans-serif;font-size:0.62rem;letter-spacing:0.12em}
+.sobre-text p{font-family:'Trebuchet MS',sans-serif;font-size:0.88rem;color:var(--text-muted);line-height:1.9;margin-bottom:1rem}
+.valores{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:1.5rem}
+.valor{display:flex;align-items:center;gap:0.6rem;font-family:'Trebuchet MS',sans-serif;font-size:0.8rem;color:var(--text)}
+.valor::before{content:'';width:6px;height:6px;background:var(--gold);flex-shrink:0}
+
+/* ─── ÁREAS ─── */
+.areas-bg{background:var(--wine-dark)}
+.areas-bg .eyebrow{color:var(--gold-light)}
+.areas-bg .section-title{color:var(--white)}
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,149,74,0.2);margin-top:2.5rem}
+.area-card{
+  background:rgba(255,255,255,0.04);
+  padding:2rem 1.6rem;cursor:pointer;
+  transition:background 0.25s;
+  border:none;
+}
+.area-card:hover{background:rgba(201,149,74,0.1)}
+.area-icon{
+  width:44px;height:44px;background:var(--wine);
+  display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;
+}
+.area-icon svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.area-card h3{font-size:0.9rem;color:var(--white);font-family:'Trebuchet MS',sans-serif;font-weight:700;letter-spacing:0.03em;margin-bottom:0.5rem}
+.area-card p{font-size:0.77rem;color:rgba(255,255,255,0.45);font-family:'Trebuchet MS',sans-serif;line-height:1.7}
+.area-card .link{display:inline-flex;align-items:center;gap:0.4rem;color:var(--gold);font-family:'Trebuchet MS',sans-serif;font-size:0.7rem;letter-spacing:0.1em;margin-top:1rem;text-decoration:none}
+.area-card .link::after{content:'→';transition:transform 0.2s}
+.area-card:hover .link::after{transform:translateX(4px)}
+
+/* ─── EQUIPE ─── */
+.equipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
+.membro{text-align:center}
+.membro-foto{
+  width:100%;aspect-ratio:1;background:var(--cream-dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;
+  margin-bottom:1.2rem;position:relative;overflow:hidden;
+}
+.membro-foto::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);
+}
+.membro-foto-ph{
+  width:56px;height:56px;background:var(--wine-light);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.membro-foto-ph svg{width:26px;height:26px}
+.membro h3{font-size:1rem;color:var(--wine-dark);margin-bottom:0.3rem}
+.membro .cargo{font-family:'Trebuchet MS',sans-serif;font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:0.5rem}
+.membro .oab{font-family:'Trebuchet MS',sans-serif;font-size:0.7rem;color:var(--text-muted)}
+.membro p.bio{font-family:'Trebuchet MS',sans-serif;font-size:0.78rem;color:var(--text-muted);line-height:1.7;margin-top:0.7rem}
+
+/* ─── DEPOIMENTOS ─── */
+.dep-bg{background:var(--cream-dark)}
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.dep-card{background:var(--white);padding:1.8rem;border-top:3px solid var(--gold)}
+.dep-stars{color:var(--gold);font-size:0.8rem;margin-bottom:0.8rem;letter-spacing:2px}
+.dep-text{font-size:0.85rem;font-style:italic;color:var(--text-muted);line-height:1.8;margin-bottom:1.2rem}
+.dep-autor{font-family:'Trebuchet MS',sans-serif;font-size:0.75rem;font-weight:700;color:var(--wine)}
+.dep-area{font-family:'Trebuchet MS',sans-serif;font-size:0.68rem;color:var(--text-muted);margin-top:2px}
+
+/* ─── CTA STRIP ─── */
+.cta-strip{
+  background:var(--wine);
+  padding:4rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;
+}
+.cta-strip h2{font-size:clamp(1.3rem,3vw,1.9rem);color:var(--white);font-weight:400;max-width:520px;line-height:1.35}
+.cta-strip h2 em{color:var(--gold-light);font-style:italic}
+
+/* ─── CONTATO ─── */
+.contato-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.contato-info .item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.4rem}
+.contato-icon{
+  width:40px;height:40px;background:var(--wine);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.contato-icon svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.contato-info .item-text strong{display:block;font-family:'Trebuchet MS',sans-serif;font-size:0.75rem;color:var(--wine);letter-spacing:0.1em;margin-bottom:3px}
+.contato-info .item-text span{font-family:'Trebuchet MS',sans-serif;font-size:0.82rem;color:var(--text-muted);line-height:1.6}
+.contato-mapa{background:var(--cream-dark);height:180px;display:flex;align-items:center;justify-content:center;margin-top:1.5rem}
+.contato-mapa span{font-family:'Trebuchet MS',sans-serif;font-size:0.72rem;color:var(--text-muted)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:0.8rem}
+.form-group{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.8rem}
+.form-group label{font-family:'Trebuchet MS',sans-serif;font-size:0.7rem;letter-spacing:0.1em;color:var(--wine);font-weight:700}
+.form-group input,.form-group textarea,.form-group select{
+  border:1px solid #DDD4C8;padding:0.75rem 0.9rem;
+  font-family:'Trebuchet MS',sans-serif;font-size:0.83rem;
+  color:var(--text);background:#fff;outline:none;
+  transition:border-color 0.2s;width:100%;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--wine)}
+.form-group textarea{height:100px;resize:none}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235C1A35' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.8rem center}
+.btn-submit{
+  width:100%;background:var(--wine);color:var(--white);
+  padding:1rem;font-family:'Trebuchet MS',sans-serif;
+  font-size:0.78rem;font-weight:700;letter-spacing:0.12em;
+  border:none;cursor:pointer;transition:background 0.2s;
+}
+.btn-submit:hover{background:var(--wine-light)}
+.form-wpp{
+  display:flex;align-items:center;justify-content:center;gap:0.6rem;
+  margin-top:0.8rem;text-align:center;
+  color:var(--text-muted);font-family:'Trebuchet MS',sans-serif;font-size:0.75rem;
+}
+.form-wpp a{color:#25d366;font-weight:700;text-decoration:none}
+
+/* ─── FOOTER ─── */
+footer{background:var(--wine-dark);padding:3rem 5%}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;padding-bottom:2rem;border-bottom:1px solid rgba(201,149,74,0.15)}
+.footer-brand .rm{color:var(--gold);font-size:1.2rem;font-weight:700;letter-spacing:0.08em}
+.footer-brand .tagline{color:rgba(255,255,255,0.4);font-family:'Trebuchet MS',sans-serif;font-size:0.73rem;line-height:1.7;margin-top:0.8rem;max-width:260px}
+.footer-col h4{color:var(--gold);font-family:'Trebuchet MS',sans-serif;font-size:0.65rem;letter-spacing:0.2em;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:0.5rem}
+.footer-col a{color:rgba(255,255,255,0.5);font-family:'Trebuchet MS',sans-serif;font-size:0.78rem;text-decoration:none;transition:color 0.2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:1.5rem;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{color:rgba(255,255,255,0.25);font-family:'Trebuchet MS',sans-serif;font-size:0.68rem}
+.footer-oab{color:rgba(255,255,255,0.25);font-family:'Trebuchet MS',sans-serif;font-size:0.65rem}
+
+/* ─── WHATSAPP FLOAT ─── */
+.wpp-float{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:200;
+  display:flex;flex-direction:column;align-items:flex-end;gap:0.6rem;
+}
+.wpp-tooltip{
+  background:var(--wine-dark);color:var(--white);
+  font-family:'Trebuchet MS',sans-serif;font-size:0.75rem;
+  padding:0.5rem 0.9rem;white-space:nowrap;
+  opacity:0;transition:opacity 0.2s;pointer-events:none;
+  border:1px solid rgba(201,149,74,0.3);
+}
+.wpp-float:hover .wpp-tooltip{opacity:1}
+.wpp-btn{
+  width:58px;height:58px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,0.35);
+  transition:transform 0.2s;
+}
+.wpp-btn:hover{transform:scale(1.08)}
+.wpp-btn svg{width:30px;height:30px;fill:#fff}
+
+/* ─── MOBILE ─── */
+@media(max-width:860px){
+  .nav-links,.nav-wpp{display:none}
+  .hamburger{display:flex}
+  .sobre-grid,.contato-grid,.footer-top{grid-template-columns:1fr;gap:2.5rem}
+  .sobre-badge{right:0;bottom:-16px}
+  .areas-grid{grid-template-columns:1fr 1fr}
+  .equipe-grid{grid-template-columns:1fr 1fr}
+  .dep-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-nums{gap:2rem}
+  .cta-strip{flex-direction:column;text-align:center}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(max-width:560px){
+  .areas-grid{grid-template-columns:1fr}
+  .equipe-grid{grid-template-columns:1fr}
+  .hero h1{font-size:1.9rem}
+  .hero-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="rm">RM ROCHA</span>
+    <span class="sub">ADVOGADAS ASSOCIADAS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">O ESCRITÓRIO</a></li>
+    <li><a href="#areas">ATUAÇÃO</a></li>
+    <li><a href="#equipe">EQUIPE</a></li>
+    <li><a href="#contato">CONTATO</a></li>
+  </ul>
+  <a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20uma%20advogada." class="nav-wpp" target="_blank">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.985-1.306A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    WHATSAPP
+  </a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" style="display:none;position:fixed;top:70px;left:0;right:0;background:#3E0F22;z-index:99;padding:1.5rem 5%;border-top:1px solid rgba(201,149,74,0.2)">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:1.2rem">
+    <li><a href="#sobre" onclick="toggleMenu()" style="color:rgba(255,255,255,0.8);font-family:'Trebuchet MS',sans-serif;font-size:0.85rem;letter-spacing:0.1em;text-decoration:none">O ESCRITÓRIO</a></li>
+    <li><a href="#areas" onclick="toggleMenu()" style="color:rgba(255,255,255,0.8);font-family:'Trebuchet MS',sans-serif;font-size:0.85rem;letter-spacing:0.1em;text-decoration:none">ATUAÇÃO</a></li>
+    <li><a href="#equipe" onclick="toggleMenu()" style="color:rgba(255,255,255,0.8);font-family:'Trebuchet MS',sans-serif;font-size:0.85rem;letter-spacing:0.1em;text-decoration:none">EQUIPE</a></li>
+    <li><a href="#contato" onclick="toggleMenu()" style="color:rgba(255,255,255,0.8);font-family:'Trebuchet MS',sans-serif;font-size:0.85rem;letter-spacing:0.1em;text-decoration:none">CONTATO</a></li>
+    <li><a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20uma%20advogada." target="_blank" style="color:#25d366;font-family:'Trebuchet MS',sans-serif;font-size:0.85rem;letter-spacing:0.1em;text-decoration:none">● WHATSAPP</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-eyebrow">
+    <div class="hero-line"></div>
+    <span>ESCRITÓRIO DE ADVOCACIA — SÃO PAULO</span>
+    <div class="hero-line"></div>
+  </div>
+  <h1>Direito com <em>precisão,</em><br>cuidado e <em>resultados</em></h1>
+  <p>O escritório RM Rocha reúne advogadas especializadas comprometidas com soluções jurídicas eficazes e um atendimento verdadeiramente humanizado.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" class="btn-gold">FALE POR WHATSAPP</a>
+    <a href="#areas" class="btn-ghost">NOSSAS ESPECIALIDADES</a>
+  </div>
+  <div class="hero-nums">
+    <div class="hero-num"><div class="n">15+</div><div class="l">ANOS DE ATUAÇÃO</div></div>
+    <div class="hero-num"><div class="n">800+</div><div class="l">CLIENTES ATENDIDOS</div></div>
+    <div class="hero-num"><div class="n">3</div><div class="l">ADVOGADAS ESPECIALIZADAS</div></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="inner sobre-grid">
+    <div class="sobre-img-wrap">
+      <div class="sobre-img">
+        <div class="sobre-img-ph">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <span style="font-family:'Trebuchet MS',sans-serif;font-size:0.72rem;color:#9a9287">[ foto da equipe ]</span>
+      </div>
+      <div class="sobre-badge">
+        <span class="nb">15+</span>
+        <span class="lb">ANOS DE<br>EXPERIÊNCIA</span>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">QUEM SOMOS</p>
+      <h2 class="section-title">Um escritório construído sobre confiança e excelência</h2>
+      <div class="rule"></div>
+      <div class="sobre-text">
+        <p>O RM Rocha Advogadas Associadas nasceu da convicção de que cada cliente merece atenção personalizada, comunicação transparente e representação jurídica de alto nível — independentemente da complexidade do caso.</p>
+        <p>Formado por advogadas especializadas em diferentes áreas do direito, o escritório oferece uma abordagem multidisciplinar que garante a melhor estratégia para cada situação.</p>
+        <p>Nosso compromisso vai além do processo: acompanhamos nossos clientes em cada etapa, oferecendo clareza, suporte e resultados sólidos.</p>
+      </div>
+      <div class="valores">
+        <div class="valor">Atendimento humanizado</div>
+        <div class="valor">Ética e transparência</div>
+        <div class="valor">Comunicação clara</div>
+        <div class="valor">Resultados comprovados</div>
+        <div class="valor">Sigilo absoluto</div>
+        <div class="valor">Tecnologia jurídica</div>
+      </div>
+      <div style="margin-top:2rem">
+        <a href="#contato" class="btn-gold">AGENDE UMA CONSULTA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS -->
+<section id="areas" class="areas-bg">
+  <div class="inner">
+    <p class="eyebrow">ESPECIALIDADES</p>
+    <h2 class="section-title" style="color:#fff">Áreas de atuação</h2>
+    <div class="rule"></div>
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        </div>
+        <h3>Direito Trabalhista</h3>
+        <p>Defesa dos direitos do trabalhador, reclamações trabalhistas, rescisões, FGTS e horas extras.</p>
+        <a href="#contato" class="link">CONSULTAR</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Direito de Família</h3>
+        <p>Divórcio, guarda de filhos, pensão alimentícia, inventário e planejamento sucessório.</p>
+        <a href="#contato" class="link">CONSULTAR</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>Direito Civil</h3>
+        <p>Contratos, cobranças, responsabilidade civil, indenizações e disputas patrimoniais.</p>
+        <a href="#contato" class="link">CONSULTAR</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Direito Previdenciário</h3>
+        <p>Aposentadorias, benefícios por incapacidade, revisões e recursos junto ao INSS.</p>
+        <a href="#contato" class="link">CONSULTAR</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h3>Direito do Consumidor</h3>
+        <p>Negativas de planos de saúde, cobranças indevidas, cancelamentos e reparação de danos.</p>
+        <a href="#contato" class="link">CONSULTAR</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/><path d="M13 7h6"/><path d="M13 12h6"/><path d="M13 17h6"/></svg>
+        </div>
+        <h3>Direito Imobiliário</h3>
+        <p>Compra e venda, locação, regularização de imóveis, distrato e revisão de contratos.</p>
+        <a href="#contato" class="link">CONSULTAR</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="inner">
+    <p class="eyebrow">NOSSA EQUIPE</p>
+    <h2 class="section-title">Conheça as profissionais</h2>
+    <div class="rule"></div>
+    <div class="equipe-grid">
+      <div class="membro">
+        <div class="membro-foto">
+          <div class="membro-foto-ph">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span style="font-family:'Trebuchet MS',sans-serif;font-size:0.65rem;color:#b0a89e">[ foto ]</span>
+        </div>
+        <h3>Dra. R. M. Rocha</h3>
+        <div class="cargo">SÓCIA FUNDADORA</div>
+        <div class="oab">OAB/SP 000.000</div>
+        <p class="bio">Especialista em Direito Trabalhista e Previdenciário com mais de 15 anos de experiência. Mestre em Direito Social pela USP.</p>
+      </div>
+      <div class="membro">
+        <div class="membro-foto">
+          <div class="membro-foto-ph">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span style="font-family:'Trebuchet MS',sans-serif;font-size:0.65rem;color:#b0a89e">[ foto ]</span>
+        </div>
+        <h3>Dra. [Nome]</h3>
+        <div class="cargo">ADVOGADA ASSOCIADA</div>
+        <div class="oab">OAB/SP 000.000</div>
+        <p class="bio">Especialista em Direito de Família e Sucessões. Atua com foco em acordos extrajudiciais e mediação familiar.</p>
+      </div>
+      <div class="membro">
+        <div class="membro-foto">
+          <div class="membro-foto-ph">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span style="font-family:'Trebuchet MS',sans-serif;font-size:0.65rem;color:#b0a89e">[ foto ]</span>
+        </div>
+        <h3>Dra. [Nome]</h3>
+        <div class="cargo">ADVOGADA ASSOCIADA</div>
+        <div class="oab">OAB/SP 000.000</div>
+        <p class="bio">Especialista em Direito do Consumidor e Civil. Referência em ações contra planos de saúde e cobranças indevidas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="dep-bg">
+  <div class="inner">
+    <p class="eyebrow">DEPOIMENTOS</p>
+    <h2 class="section-title">O que dizem nossos clientes</h2>
+    <div class="rule"></div>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Fui muito bem atendida desde o primeiro contato. As advogadas explicaram tudo com clareza e o resultado foi além das minhas expectativas."</p>
+        <div class="dep-autor">Maria S.</div>
+        <div class="dep-area">Direito Trabalhista</div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Processo de divórcio resolvido de forma tranquila e rápida. A equipe foi extremamente profissional e cuidadosa com toda a situação."</p>
+        <div class="dep-autor">Paulo R.</div>
+        <div class="dep-area">Direito de Família</div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Conseguiram reverter a negativa do meu plano de saúde em tempo recorde. Atendimento impecável e muito humano. Recomendo sem hesitar."</p>
+        <div class="dep-autor">Ana L.</div>
+        <div class="dep-area">Direito do Consumidor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2>Tem uma questão jurídica?<br><em>Fale agora mesmo com nossas advogadas.</em></h2>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap">
+    <a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta." target="_blank" class="btn-gold">FALAR NO WHATSAPP</a>
+    <a href="#contato" class="btn-ghost">ENVIAR MENSAGEM</a>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="inner contato-grid">
+    <div class="contato-info">
+      <p class="eyebrow">LOCALIZAÇÃO E CONTATO</p>
+      <h2 class="section-title">Estamos aqui para ajudar</h2>
+      <div class="rule"></div>
+      <div class="item">
+        <div class="contato-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="item-text"><strong>ENDEREÇO</strong><span>Rua [Nome da Rua], nº 000, Sala 000<br>Bairro – São Paulo / SP<br>CEP 00000-000</span></div>
+      </div>
+      <div class="item">
+        <div class="contato-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="item-text"><strong>TELEFONE / WHATSAPP</strong><span>(11) 9 9999-9999<br>Segunda a Sexta, 9h às 18h</span></div>
+      </div>
+      <div class="item">
+        <div class="contato-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="item-text"><strong>E-MAIL</strong><span>contato@rmrochaadvogadas.com.br</span></div>
+      </div>
+      <div class="item">
+        <div class="contato-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="item-text"><strong>HORÁRIO DE ATENDIMENTO</strong><span>Segunda a Sexta: 9h às 18h<br>Sábados: 9h às 12h (com agendamento)</span></div>
+      </div>
+      <div class="contato-mapa">
+        <span>[ Mapa Google Maps integrado ]</span>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">ENVIE SUA MENSAGEM</p>
+      <h2 class="section-title">Formulário de contato</h2>
+      <div class="rule"></div>
+      <form onsubmit="enviarFormulario(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">NOME COMPLETO</label>
+            <input type="text" id="nome" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label for="tel">TELEFONE / WHATSAPP</label>
+            <input type="tel" id="tel" placeholder="(00) 00000-0000" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">E-MAIL</label>
+          <input type="email" id="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="area">ÁREA DE INTERESSE</label>
+          <select id="area" required>
+            <option value="">Selecione uma área...</option>
+            <option>Direito Trabalhista</option>
+            <option>Direito de Família</option>
+            <option>Direito Civil</option>
+            <option>Direito Previdenciário</option>
+            <option>Direito do Consumidor</option>
+            <option>Direito Imobiliário</option>
+            <option>Outra</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msg">DESCREVA SUA SITUAÇÃO</label>
+          <textarea id="msg" placeholder="Conte brevemente o que está acontecendo..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">ENVIAR MENSAGEM →</button>
+        <div class="form-wpp">
+          <span>Prefere falar agora?</span>
+          <a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta." target="_blank">Clique aqui para o WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="rm">RM ROCHA ADVOGADAS</div>
+        <p class="tagline">Direito com precisão, cuidado e resultados. Atendimento humanizado e representação jurídica de excelência em São Paulo.</p>
+        <div style="display:flex;gap:0.8rem;margin-top:1.2rem">
+          <a href="https://wa.me/5511999999999" target="_blank" style="width:34px;height:34px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.985-1.306A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(255,255,255,0.6)"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>NAVEGAÇÃO</h4>
+        <ul>
+          <li><a href="#sobre">O Escritório</a></li>
+          <li><a href="#areas">Áreas de Atuação</a></li>
+          <li><a href="#equipe">Nossa Equipe</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ESPECIALIDADES</h4>
+        <ul>
+          <li><a href="#areas">Direito Trabalhista</a></li>
+          <li><a href="#areas">Direito de Família</a></li>
+          <li><a href="#areas">Direito Civil</a></li>
+          <li><a href="#areas">Previdenciário</a></li>
+          <li><a href="#areas">Consumidor</a></li>
+          <li><a href="#areas">Imobiliário</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 RM Rocha Advogadas Associadas. Todos os direitos reservados.</p>
+      <p class="footer-oab">OAB/SP — Advocacia e consultoria jurídica em São Paulo</p>
+      <p style="color:rgba(255,255,255,0.15);font-family:'Trebuchet MS',sans-serif;font-size:0.62rem">Este site não constitui publicidade nos termos do Código de Ética da OAB</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<div class="wpp-float">
+  <div class="wpp-tooltip">Fale com nossas advogadas agora</div>
+  <a href="https://wa.me/5511999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20uma%20consulta." target="_blank" class="wpp-btn" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.985-1.306A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+  </a>
+</div>
+
+<script>
+function toggleMenu(){
+  var m=document.getElementById('mobile-menu');
+  m.style.display=m.style.display==='none'?'block':'none';
+}
+
+// Destaque de nav no scroll
+window.addEventListener('scroll',function(){
+  var nav=document.getElementById('nav');
+  nav.style.background=window.scrollY>50?'rgba(30,8,18,0.97)':'#3E0F22';
+});
+
+// Animação de entrada suave
+document.addEventListener('DOMContentLoaded',function(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.style.opacity='1';
+        e.target.style.transform='translateY(0)';
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.area-card,.membro,.dep-card,.dif-card,.valor').forEach(function(el){
+    el.style.opacity='0';
+    el.style.transform='translateY(20px)';
+    el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+    obs.observe(el);
+  });
+});
+
+// Formulário → WhatsApp (fallback)
+function enviarFormulario(e){
+  e.preventDefault();
+  var nome=document.getElementById('nome').value;
+  var tel=document.getElementById('tel').value;
+  var area=document.getElementById('area').value;
+  var msg=document.getElementById('msg').value;
+  var texto='Olá! Vim pelo site. Meu nome é '+nome+', telefone '+tel+'. Área de interesse: '+area+'. '+msg;
+  window.open('https://wa.me/5511999999999?text='+encodeURIComponent(texto),'_blank');
+}
+</script>
+</body>
+</html>
